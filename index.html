@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-peacock">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twinkle &amp; Mayank — Royal Peacock &amp; Brass Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            hindi: ['"Noto Serif Devanagari"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      /* Primary: Royal Peacock & Antique Brass */
+      --bg-page: #0B2D33;
+      --bg-surface: #113B42;
+      --bg-card-light: #F6F0E4;
+      --ink-on-dark: #F6F0E4;
+      --ink-muted-dark: #C8D6D5;
+      --ink-on-light: #0B2D33;
+      --ink-muted-light: #445B5E;
+      --brass: #D4A857;
+      --coral: #C96A5B;
+      --border-brass: rgba(212, 168, 87, 0.34);
+      --medallion-glow: rgba(212, 168, 87, 0.14);
+      --shadow-lux: 0 24px 60px rgba(3, 18, 22, 0.42);
+    }
+
+    html.theme-saffron-navy {
+      /* Secondary: Saffron Sunset & Midnight Navy */
+      --bg-page: #11192E;
+      --bg-surface: #192542;
+      --bg-card-light: #FAF2E6;
+      --ink-on-dark: #FAF2E6;
+      --ink-muted-dark: #CCD5E6;
+      --ink-on-light: #11192E;
+      --ink-muted-light: #4B5873;
+      --brass: #E69A3C;
+      --coral: #D86A4C;
+      --border-brass: rgba(230, 154, 60, 0.38);
+      --medallion-glow: rgba(230, 154, 60, 0.16);
+      --shadow-lux: 0 24px 60px rgba(6, 10, 22, 0.48);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink-on-dark);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: background-color 0.45s ease, color 0.45s ease;
+      overflow-x: hidden;
+    }
+
+    .surface-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-brass);
+      box-shadow: var(--shadow-lux);
+      transition: background-color 0.45s ease, border-color 0.45s ease;
+    }
+
+    .parchment-card {
+      background-color: var(--bg-card-light);
+      color: var(--ink-on-light);
+      border: 1px solid var(--border-brass);
+      box-shadow: var(--shadow-lux);
+      transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+    }
+
+    .text-brass { color: var(--brass); }
+    .text-coral { color: var(--coral); }
+    .bg-brass { background-color: var(--brass); }
+    .bg-coral { background-color: var(--coral); }
+    .border-brass { border-color: var(--border-brass); }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .orbit-ring {
+      animation: orbitSpin 60s linear infinite;
+      transform-origin: center;
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      width: 2.5px;
+      height: 12px;
+      border-radius: 2px;
+      background: currentColor;
+      transform-origin: bottom;
+    }
+    .audio-playing .eq-bar:nth-child(1) { animation: eqPulse 0.9s ease-in-out infinite 0s; }
+    .audio-playing .eq-bar:nth-child(2) { animation: eqPulse 0.9s ease-in-out infinite 0.2s; }
+    .audio-playing .eq-bar:nth-child(3) { animation: eqPulse 0.9s ease-in-out infinite 0.4s; }
+    .audio-paused .eq-bar { transform: scaleY(0.35); }
+
+    .scratch-canvas {
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Auspicious Very-Top Invocation Strip -->
+  <div class="border-b border-brass bg-[var(--bg-surface)]/95 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <p class="font-hindi text-sm sm:text-base tracking-[0.14em] text-brass font-medium">
+        || श्री गणेशाय नमः ||
+      </p>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="paletteBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-full border border-brass bg-[var(--bg-page)] text-[11px] font-medium flex items-center gap-1.5 hover:border-[var(--brass)] transition"
+          title="Switch between Royal Peacock & Antique Brass and Saffron Sunset & Midnight Navy"
+        >
+          <span class="w-2.5 h-2.5 rounded-full bg-brass"></span>
+          <span id="paletteLabel">Peacock &amp; Brass</span>
+        </button>
+
+        <button
+          id="langBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-full border border-brass bg-[var(--bg-page)] text-xs font-hindi font-semibold hover:border-[var(--brass)] transition"
+        >
+          हिं
+        </button>
+
+        <button
+          id="audioBtn"
+          type="button"
+          aria-label="Toggle ambient drone and chime"
+          class="w-9 h-9 rounded-full border border-brass bg-[var(--bg-page)] flex items-center justify-center gap-0.5 audio-paused text-brass hover:border-[var(--brass)] transition"
+        >
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CIRCULAR MEDALLION / MANDALA HERO (FRONT PAGE)
+  ========================================================== -->
+  <section id="top" class="relative max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 text-center">
+    <p class="text-xs uppercase tracking-[0.28em] text-[var(--ink-muted-dark)] mb-7" data-i18n="heroGreeting">
+      Together with our families, we joyfully invite you
+    </p>
+
+    <!-- Circular Medallion Frame -->
+    <div class="relative mx-auto w-[310px] h-[310px] sm:w-[410px] sm:h-[410px] flex items-center justify-center">
+      <!-- Subtle Glow -->
+      <div class="absolute inset-4 rounded-full blur-2xl" style="background: var(--medallion-glow);"></div>
+
+      <!-- Rotating Orbital Mandala SVG -->
+      <svg viewBox="0 0 420 420" class="w-full h-full relative z-10" role="img" aria-label="Circular lotus and mandala medallion with TM monogram">
+        <defs>
+          <radialGradient id="medallionFill" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#184C54" />
+            <stop offset="100%" stop-color="#092328" />
+          </radialGradient>
+        </defs>
+
+        <!-- Outer Brass Ring -->
+        <circle cx="210" cy="210" r="202" fill="none" stroke="var(--brass)" stroke-width="1.5" opacity="0.7" />
+
+        <!-- Rotating Orbital Petals & Dots -->
+        <g class="orbit-ring">
+          <circle cx="210" cy="210" r="190" fill="none" stroke="var(--brass)" stroke-width="1" stroke-dasharray="4 9" />
+          <g fill="var(--brass)" opacity="0.85">
+            <circle cx="210" cy="14" r="4.5" />
+            <circle cx="210" cy="406" r="4.5" />
+            <circle cx="14" cy="210" r="4.5" />
+            <circle cx="406" cy="210" r="4.5" />
+            <circle cx="71" cy="71" r="3.5" fill="var(--coral)" />
+            <circle cx="349" cy="71" r="3.5" fill="var(--coral)" />
+            <circle cx="71" cy="349" r="3.5" fill="var(--coral)" />
+            <circle cx="349" cy="349" r="3.5" fill="var(--coral)" />
+          </g>
+          <g stroke="var(--brass)" stroke-width="1.1" fill="none" opacity="0.55">
+            <path d="M210 24 L222 52 L210 66 L198 52 Z" />
+            <path d="M210 396 L222 368 L210 354 L198 368 Z" />
+            <path d="M24 210 L52 198 L66 210 L52 222 Z" />
+            <path d="M396 210 L368 198 L354 210 L368 222 Z" />
+          </g>
+        </g>
+
+        <!-- Inner Medallion Disc -->
+        <circle cx="210" cy="210" r="164" fill="url(#medallionFill)" stroke="var(--brass)" stroke-width="2" />
+        <circle cx="210" cy="210" r="154" fill="none" stroke="var(--coral)" stroke-width="1" stroke-dasharray="2 6" opacity="0.7" />
+      </svg>
+
+      <!-- Medallion Center Typography -->
+      <div class="absolute inset-0 z-20 flex flex-col items-center justify-center px-10">
+        <div class="w-12 h-12 rounded-full border border-brass flex items-center justify-center font-display text-lg tracking-widest text-brass mb-3">
+          TM
+        </div>
+        <h1 class="font-display text-4xl sm:text-6xl font-semibold tracking-tight leading-none">
+          Twinkle
+        </h1>
+        <span class="font-display italic text-2xl sm:text-3xl text-coral my-1">&amp;</span>
+        <h2 class="font-display text-4xl sm:text-6xl font-semibold tracking-tight leading-none">
+          Mayank
+        </h2>
+        <p class="text-[11px] uppercase tracking-[0.26em] text-[var(--ink-muted-dark)] mt-4">
+          1 – 4 Feb 2027 · Agra
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+      <a
+        href="#functions"
+        class="px-7 py-3.5 rounded-full bg-brass text-[#0B2D33] text-xs uppercase tracking-[0.22em] font-semibold hover:opacity-95 transition"
+        data-i18n="ctaSchedule"
+      >
+        View Celebrations
+      </a>
+      <a
+        href="#rsvp"
+        class="px-7 py-3.5 rounded-full border border-brass bg-[var(--bg-surface)] text-xs uppercase tracking-[0.22em] font-semibold hover:border-[var(--coral)] transition"
+        data-i18n="ctaRsvp"
+      >
+        RSVP Now
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       COUNTDOWN TO HALDI
+  ========================================================== -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-14 reveal">
+    <div class="surface-panel rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <p class="text-xs uppercase tracking-[0.22em] text-brass font-semibold" data-i18n="countdownKicker">
+          Countdown to Haldi
+        </p>
+        <p class="font-display text-2xl sm:text-3xl font-semibold mt-1">1 February 2027 · 12:00 PM IST</p>
+        <p class="text-xs text-[var(--ink-muted-dark)] mt-0.5">Golf Garden, Agra</p>
+      </div>
+
+      <div class="grid grid-cols-4 gap-3 text-center">
+        <div class="parchment-card rounded-2xl px-4 py-3 min-w-[70px]">
+          <span id="cd-days" class="font-display text-3xl font-semibold block tabular-nums">00</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted-light)]" data-i18n="days">Days</span>
+        </div>
+        <div class="parchment-card rounded-2xl px-4 py-3 min-w-[70px]">
+          <span id="cd-hours" class="font-display text-3xl font-semibold block tabular-nums">00</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted-light)]" data-i18n="hours">Hours</span>
+        </div>
+        <div class="parchment-card rounded-2xl px-4 py-3 min-w-[70px]">
+          <span id="cd-mins" class="font-display text-3xl font-semibold block tabular-nums">00</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted-light)]" data-i18n="mins">Mins</span>
+        </div>
+        <div class="parchment-card rounded-2xl px-4 py-3 min-w-[70px]">
+          <span id="cd-secs" class="font-display text-3xl font-semibold block tabular-nums">00</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted-light)]" data-i18n="secs">Secs</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FUNCTIONS & CALENDAR EXPORTS
+  ========================================================== -->
+  <section id="functions" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16 reveal">
+    <div class="text-center mb-9">
+      <p class="text-xs uppercase tracking-[0.24em] text-brass font-semibold" data-i18n="eventsKicker">Sacred Gatherings</p>
+      <h2 class="font-display text-4xl sm:text-5xl font-semibold mt-1" data-i18n="eventsTitle">Wedding Functions</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- 1. Haldi -->
+      <article class="parchment-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-coral font-semibold mb-3">
+            <span>1 Feb 2027</span>
+            <span>12:00 PM</span>
+          </div>
+          <h3 class="font-display text-3xl font-semibold">Haldi <span class="font-hindi text-lg font-normal text-[var(--ink-muted-light)]">हल्दी</span></h3>
+          <p class="text-sm text-[var(--ink-muted-light)] mt-3 leading-relaxed">
+            <strong>Venue:</strong> Golf Garden, Agra
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-brass flex items-center justify-between">
+          <button type="button" onclick="downloadICS('haldi')" class="text-xs uppercase tracking-[0.16em] font-semibold hover:text-coral transition" data-i18n="addCal">
+            + Download .ics
+          </button>
+          <a href="https://maps.google.com/?q=Golf+Garden,+Agra" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.16em] text-[var(--ink-muted-light)] hover:text-coral">
+            Map ↗
+          </a>
+        </div>
+      </article>
+
+      <!-- 2. Lagan -->
+      <article class="parchment-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-coral font-semibold mb-3">
+            <span>2 Feb 2027</span>
+            <span>4:00 PM</span>
+          </div>
+          <h3 class="font-display text-3xl font-semibold">Lagan <span class="font-hindi text-lg font-normal text-[var(--ink-muted-light)]">लगन</span></h3>
+          <p class="text-sm text-[var(--ink-muted-light)] mt-3 leading-relaxed">
+            <strong>Venue:</strong> Flat No. B106, GG Puram Colony, Kamla Nagar, Agra
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-brass flex items-center justify-between">
+          <button type="button" onclick="downloadICS('lagan')" class="text-xs uppercase tracking-[0.16em] font-semibold hover:text-coral transition" data-i18n="addCal">
+            + Download .ics
+          </button>
+          <a href="https://maps.google.com/?q=GG+Puram+Colony,+Kamla+Nagar,+Agra" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.16em] text-[var(--ink-muted-light)] hover:text-coral">
+            Map ↗
+          </a>
+        </div>
+      </article>
+
+      <!-- 3. Wedding -->
+      <article class="parchment-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-coral font-semibold mb-3">
+            <span>4 Feb 2027</span>
+            <span>8:00 PM onwards</span>
+          </div>
+          <h3 class="font-display text-3xl font-semibold">Wedding <span class="font-hindi text-lg font-normal text-[var(--ink-muted-light)]">विवाह</span></h3>
+          <p class="text-sm text-[var(--ink-muted-light)] mt-3 leading-relaxed">
+            <strong>Venue:</strong> Maharaja Agrasen, Loha Mandi, Agra
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-brass flex items-center justify-between">
+          <button type="button" onclick="downloadICS('wedding')" class="text-xs uppercase tracking-[0.16em] font-semibold hover:text-coral transition" data-i18n="addCal">
+            + Download .ics
+          </button>
+          <a href="https://maps.google.com/?q=Maharaja+Agrasen,+Loha+Mandi,+Agra" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.16em] text-[var(--ink-muted-light)] hover:text-coral">
+            Map ↗
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCRATCH-TO-REVEAL BRASS FOIL DATE CARDS
+  ========================================================== -->
+  <section id="scratch-dates" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16 reveal">
+    <div class="surface-panel rounded-3xl p-6 sm:p-9">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs uppercase tracking-[0.22em] text-brass font-semibold" data-i18n="scratchKicker">Brass Foil Cards</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold" data-i18n="scratchTitle">Scratch to Reveal Dates</h2>
+        </div>
+        <button id="revealAllBtn" type="button" class="px-4 py-2 rounded-full border border-brass bg-[var(--bg-page)] text-xs uppercase tracking-[0.16em] font-semibold text-brass hover:opacity-90 transition" data-i18n="revealAll">
+          Reveal All
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="relative h-36 rounded-2xl parchment-card overflow-hidden flex flex-col items-center justify-center text-center p-4">
+          <span class="text-xs uppercase tracking-[0.2em] text-coral font-semibold">Haldi</span>
+          <span class="font-display text-3xl font-semibold mt-1">1 Feb 2027</span>
+          <span class="text-xs text-[var(--ink-muted-light)]">12:00 PM · Golf Garden</span>
+          <canvas class="scratch-canvas absolute inset-0 w-full h-full"></canvas>
+        </div>
+        <div class="relative h-36 rounded-2xl parchment-card overflow-hidden flex flex-col items-center justify-center text-center p-4">
+          <span class="text-xs uppercase tracking-[0.2em] text-coral font-semibold">Lagan</span>
+          <span class="font-display text-3xl font-semibold mt-1">2 Feb 2027</span>
+          <span class="text-xs text-[var(--ink-muted-light)]">4:00 PM · Kamla Nagar</span>
+          <canvas class="scratch-canvas absolute inset-0 w-full h-full"></canvas>
+        </div>
+        <div class="relative h-36 rounded-2xl parchment-card overflow-hidden flex flex-col items-center justify-center text-center p-4">
+          <span class="text-xs uppercase tracking-[0.2em] text-coral font-semibold">Wedding</span>
+          <span class="font-display text-3xl font-semibold mt-1">4 Feb 2027</span>
+          <span class="text-xs text-[var(--ink-muted-light)]">8:00 PM+ · Loha Mandi</span>
+          <canvas class="scratch-canvas absolute inset-0 w-full h-full"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DRESS CODE & ATTIRE ILLUSTRATION
+  ========================================================== -->
+  <section id="dress-code" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16 reveal">
+    <div class="surface-panel rounded-3xl p-6 sm:p-9">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 flex justify-center">
+          <svg viewBox="0 0 280 220" class="w-full max-w-[260px] h-auto rounded-2xl parchment-card p-3" role="img" aria-label="Traditional Indian attire illustration">
+            <rect width="280" height="220" fill="#F6F0E4" rx="12" />
+            <!-- Kurta / Bandhgala Silhouette -->
+            <path d="M72 62 L92 52 L112 62 L106 90 L108 188 L76 188 L78 90 Z" fill="#0B2D33" stroke="#D4A857" stroke-width="2" />
+            <circle cx="92" cy="40" r="14" fill="#C96A5B" />
+            <!-- Lehenga / Dupatta Silhouette -->
+            <path d="M168 54 L196 54 L228 188 L144 188 Z" fill="#C96A5B" stroke="#D4A857" stroke-width="2" />
+            <circle cx="182" cy="38" r="14" fill="#0B2D33" />
+            <path d="M160 72 Q182 115 212 186" fill="none" stroke="#D4A857" stroke-width="3" />
+          </svg>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] text-brass font-semibold" data-i18n="dressKicker">Attire Guide</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold" data-i18n="dressTitle">Dress Code Swatches</h2>
+          </div>
+
+          <div class="flex items-center justify-between p-4 rounded-2xl border border-brass bg-[var(--bg-page)]/60">
+            <div>
+              <p class="font-display text-2xl font-semibold">Haldi</p>
+              <p class="text-xs text-[var(--ink-muted-dark)]">Turmeric gold, ivory &amp; soft marigold</p>
+            </div>
+            <div class="flex gap-1.5">
+              <span class="w-6 h-6 rounded-full border border-brass" style="background:#E6B33E;"></span>
+              <span class="w-6 h-6 rounded-full border border-brass" style="background:#F6F0E4;"></span>
+              <span class="w-6 h-6 rounded-full border border-brass" style="background:#D4A857;"></span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between p-4 rounded-2xl border border-brass bg-[var(--bg-page)]/60">
+            <div>
+              <p class="font-display text-2xl font-semibold">Lagan</p>
+              <p class="text-xs text-[var(--ink-muted-dark)]">Peacock teal, coral &amp; antique brass</p>
+            </div>
+            <div class="flex gap-1.5">
+              <span class="w-6 h-6 rounded-full border border-brass" style="background:#0B2D33;"></span>
+              <span class="w-6 h-6 rounded-full border border-brass" style="background:#C96A5B;"></span>
+              <span class="w-6 h-6 rounded-full border border-brass" style="background:#D4A857;"></span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between p-4 rounded-2xl border border-brass bg-[var(--bg-page)]/60">
+            <div>
+              <p class="font-display text-2xl font-semibold">Wedding</p>
+              <p class="text-xs text-[var(--ink-muted-dark)]">Royal heritage silks in your favorite shade</p>
+            </div>
+            <div class="flex gap-1.5">
+              <span class="w-6 h-6 rounded-full border border-brass" style="background:#192542;"></span>
+              <span class="w-6 h-6 rounded-full border border-brass" style="background:#E69A3C;"></span>
+              <span class="w-6 h-6 rounded-full border border-brass" style="background:#C96A5B;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       WHATSAPP RSVP BUILDER
+  ========================================================== -->
+  <section id="rsvp" class="max-w-3xl mx-auto px-4 sm:px-6 pb-20 reveal">
+    <div class="parchment-card rounded-3xl p-6 sm:p-10">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.22em] text-coral font-semibold" data-i18n="rsvpKicker">Kindly Reply</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-semibold" data-i18n="rsvpTitle">WhatsApp RSVP</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+        <div>
+          <label for="rsvpName" class="block text-xs uppercase tracking-[0.16em] text-[var(--ink-muted-light)] mb-1.5" data-i18n="guestName">Guest Name</label>
+          <input id="rsvpName" type="text" placeholder="e.g. Sharma Family" class="w-full px-4 py-3 rounded-xl border border-brass bg-white text-sm text-[#0B2D33] focus:outline-none" />
+        </div>
+        <div>
+          <label for="rsvpCount" class="block text-xs uppercase tracking-[0.16em] text-[var(--ink-muted-light)] mb-1.5" data-i18n="guestCount">Guests</label>
+          <input id="rsvpCount" type="number" min="1" max="25" value="2" class="w-full px-4 py-3 rounded-xl border border-brass bg-white text-sm text-[#0B2D33] focus:outline-none" />
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <p class="text-xs uppercase tracking-[0.16em] text-[var(--ink-muted-light)] mb-2" data-i18n="selectFn">Ceremonies Attending</p>
+        <div class="flex flex-wrap gap-2.5">
+          <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brass bg-white text-xs font-medium cursor-pointer">
+            <input type="checkbox" class="rsvp-fn" value="Haldi (1 Feb)" checked />
+            Haldi (1 Feb)
+          </label>
+          <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brass bg-white text-xs font-medium cursor-pointer">
+            <input type="checkbox" class="rsvp-fn" value="Lagan (2 Feb)" checked />
+            Lagan (2 Feb)
+          </label>
+          <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brass bg-white text-xs font-medium cursor-pointer">
+            <input type="checkbox" class="rsvp-fn" value="Wedding (4 Feb)" checked />
+            Wedding (4 Feb)
+          </label>
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <label for="rsvpNote" class="block text-xs uppercase tracking-[0.16em] text-[var(--ink-muted-light)] mb-1.5" data-i18n="noteLabel">Dietary / Blessings Note</label>
+        <textarea id="rsvpNote" rows="2" placeholder="Warm wishes or dietary notes..." class="w-full px-4 py-3 rounded-xl border border-brass bg-white text-sm text-[#0B2D33] focus:outline-none"></textarea>
+      </div>
+
+      <p id="rsvpStatus" class="text-xs text-coral font-semibold mb-4 hidden"></p>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button type="button" onclick="openWhatsApp()" class="flex-1 py-3.5 px-6 rounded-full bg-[var(--bg-page)] text-[var(--ink-on-dark)] text-xs uppercase tracking-[0.2em] font-semibold hover:opacity-95 transition" data-i18n="sendWa">
+          Send on WhatsApp
+        </button>
+        <button type="button" onclick="copyRSVP()" class="py-3.5 px-6 rounded-full border border-brass bg-white text-[#0B2D33] text-xs uppercase tracking-[0.2em] font-semibold hover:border-[var(--coral)] transition" data-i18n="copyMsg">
+          Copy Message
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-brass py-8 px-4 text-center text-xs uppercase tracking-[0.22em] text-[var(--ink-muted-dark)]">
+    Twinkle &amp; Mayank · Agra · February 2027
+  </footer>
+
+  <script>
+    // Palette Toggle: Peacock & Brass <-> Saffron Sunset & Midnight Navy
+    const paletteBtn = document.getElementById('paletteBtn');
+    const paletteLabel = document.getElementById('paletteLabel');
+    paletteBtn.addEventListener('click', () => {
+      const isSaffron = document.documentElement.classList.toggle('theme-saffron-navy');
+      document.documentElement.classList.toggle('theme-peacock', !isSaffron);
+      paletteLabel.textContent = isSaffron ? 'Saffron & Navy' : 'Peacock & Brass';
+    });
+
+    // Bilingual Toggle
+    const copyMap = {
+      en: {
+        heroGreeting: 'Together with our families, we joyfully invite you',
+        ctaSchedule: 'View Celebrations', ctaRsvp: 'RSVP Now',
+        countdownKicker: 'Countdown to Haldi', days: 'Days', hours: 'Hours', mins: 'Mins', secs: 'Secs',
+        eventsKicker: 'Sacred Gatherings', eventsTitle: 'Wedding Functions', addCal: '+ Download .ics',
+        scratchKicker: 'Brass Foil Cards', scratchTitle: 'Scratch to Reveal Dates', revealAll: 'Reveal All',
+        dressKicker: 'Attire Guide', dressTitle: 'Dress Code Swatches',
+        rsvpKicker: 'Kindly Reply', rsvpTitle: 'WhatsApp RSVP', guestName: 'Guest Name', guestCount: 'Guests',
+        selectFn: 'Ceremonies Attending', noteLabel: 'Dietary / Blessings Note', sendWa: 'Send on WhatsApp', copyMsg: 'Copy Message'
+      },
+      hi: {
+        heroGreeting: 'सपरिवार स्नेहपूर्ण निमंत्रण',
+        ctaSchedule: 'समारोह देखें', ctaRsvp: 'आरएसवीपी करें',
+        countdownKicker: 'हल्दी तक प्रतीक्षा', days: 'दिन', hours: 'घंटे', mins: 'मिनट', secs: 'सेकंड',
+        eventsKicker: 'शुभ अवसर', eventsTitle: 'विवाह समारोह', addCal: '+ कैलेंडर (.ics)',
+        scratchKicker: 'पीतल फ़ॉइल कार्ड', scratchTitle: 'तिथि देखने के लिए खुरचें', revealAll: 'सभी दिखाएं',
+        dressKicker: 'परिधान मार्गदर्शन', dressTitle: 'परिधान रंग',
+        rsvpKicker: 'कृपया पधारें', rsvpTitle: 'व्हाट्सएप RSVP', guestName: 'अतिथि का नाम', guestCount: 'अतिथि संख्या',
+        selectFn: 'उपस्थित होने वाले समारोह', noteLabel: 'आशीर्वाद / विशेष नोट', sendWa: 'व्हाट्सएप भेजें', copyMsg: 'संदेश कॉपी करें'
+      }
+    };
+    let currentLang = 'en';
+    const langBtn = document.getElementById('langBtn');
+    langBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      langBtn.textContent = currentLang === 'en' ? 'हिं' : 'EN';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (copyMap[currentLang][k]) el.textContent = copyMap[currentLang][k];
+      });
+    });
+
+    // Web Audio Ambient Drone & Chime
+    let audioCtx = null, masterGain = null, isPlaying = false;
+    const audioBtn = document.getElementById('audioBtn');
+    audioBtn.addEventListener('click', () => {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) {
+        audioCtx = new Ctx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.001;
+        masterGain.connect(audioCtx.destination);
+        [130.81, 196.0, 261.63].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = idx === 0 ? 'sine' : 'triangle';
+          osc.frequency.value = freq;
+          const g = audioCtx.createGain();
+          g.gain.value = idx === 0 ? 0.12 : 0.03;
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start();
+        });
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      isPlaying = !isPlaying;
+      masterGain.gain.exponentialRampToValueAtTime(isPlaying ? 0.22 : 0.0001, audioCtx.currentTime + 0.6);
+      audioBtn.classList.toggle('audio-playing', isPlaying);
+      audioBtn.classList.toggle('audio-paused', !isPlaying);
+    });
+
+    // Live Countdown to Haldi (1 Feb 2027, 12:00 PM IST)
+    const haldiTime = new Date('2027-02-01T12:00:00+05:30').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, haldiTime - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Scratch Cards
+    const canvases = document.querySelectorAll('.scratch-canvas');
+    function initScratch(canvas) {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, '#D4A857');
+      grad.addColorStop(1, '#C96A5B');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+      ctx.fillStyle = '#0B2D33';
+      ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SCRATCH TO REVEAL', rect.width / 2, rect.height / 2 + 4);
+
+      let active = false;
+      const erase = (e) => {
+        if (!active) return;
+        e.preventDefault();
+        const b = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(cx - b.left, cy - b.top, 22, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      canvas.addEventListener('mousedown', (e) => { active = true; erase(e); });
+      canvas.addEventListener('mousemove', erase);
+      window.addEventListener('mouseup', () => { active = false; });
+      canvas.addEventListener('touchstart', (e) => { active = true; erase(e); }, { passive: false });
+      canvas.addEventListener('touchmove', erase, { passive: false });
+      window.addEventListener('touchend', () => { active = false; });
+    }
+    window.addEventListener('load', () => canvases.forEach(initScratch));
+    document.getElementById('revealAllBtn').addEventListener('click', () => {
+      canvases.forEach((c) => {
+        c.style.transition = 'opacity 0.5s ease';
+        c.style.opacity = '0';
+        setTimeout(() => { c.style.pointerEvents = 'none'; }, 500);
+      });
+    });
+
+    // ICS Downloads
+    const eventsICS = {
+      haldi: { summary: 'Twinkle & Mayank - Haldi', start: '20270201T120000', end: '20270201T150000', loc: 'Golf Garden, Agra' },
+      lagan: { summary: 'Twinkle & Mayank - Lagan', start: '20270202T160000', end: '20270202T190000', loc: 'Flat No. B106, GG Puram Colony, Kamla Nagar, Agra' },
+      wedding: { summary: 'Twinkle & Mayank - Wedding', start: '20270204T200000', end: '20270205T020000', loc: 'Maharaja Agrasen, Loha Mandi, Agra' }
+    };
+    function downloadICS(key) {
+      const ev = eventsICS[key];
+      if (!ev) return;
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+        `DTSTART;TZID=Asia/Kolkata:${ev.start}`, `DTEND;TZID=Asia/Kolkata:${ev.end}`,
+        `SUMMARY:${ev.summary}`, `LOCATION:${ev.loc}`,
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Twinkle-Mayank-${key}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // WhatsApp RSVP
+    function buildRSVPText() {
+      const name = document.getElementById('rsvpName').value.trim() || 'Guest';
+      const count = document.getElementById('rsvpCount').value || '1';
+      const fns = Array.from(document.querySelectorAll('.rsvp-fn:checked')).map((el) => el.value);
+      const note = document.getElementById('rsvpNote').value.trim();
+      return [
+        `Namaste! RSVP for Twinkle & Mayank's Wedding`,
+        `Guest: ${name} (${count} guest(s))`,
+        `Ceremonies: ${fns.length ? fns.join(', ') : 'TBD'}`,
+        note ? `Note: ${note}` : ''
+      ].filter(Boolean).join('\n');
+    }
+    function openWhatsApp() {
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildRSVPText())}`, '_blank', 'noopener,noreferrer');
+    }
+    function copyRSVP() {
+      const text = buildRSVPText();
+      const status = document.getElementById('rsvpStatus');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        status.textContent = 'RSVP message copied to clipboard.';
+      } catch (err) {
+        status.textContent = 'Could not copy automatically.';
+      }
+      document.body.removeChild(ta);
+      status.classList.remove('hidden');
+    }
+
+    // Reveal Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
